@@ -1,0 +1,10 @@
+{
+  "layer": "model.0.conv",
+  "num_images": 100,
+  "image_size": 640,
+  "input_min": 0.0,
+  "input_max": 1.0,
+  "input_scale": 0.007874015748031496,
+  "input_zero_point": 0,
+  "quantization": "symmetric_int8"
+}

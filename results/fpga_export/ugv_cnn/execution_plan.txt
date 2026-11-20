@@ -1,0 +1,21 @@
+WARNING BUILD [build]: 4x4 meets timing at CLK_ACC_DIVIDE 21; 8x8 needed 36 (it failed at 32). Fix: check WNS >= 0 in timing.txt and raise CLK_ACC_DIVIDE if it is negative
+B = 1; 4 segments; 1 images
+segment 1: conv1
+  conv1: 2 STARTs per batch
+    1 x (n = 1 images, kc = 4 channels): n limited by remaining images + FEAT; kc limited by OUT
+    STARTs (n0, n, k0, kc): (0, 1, 0, 4), (0, 1, 4, 4)
+segment 2: conv2
+  conv2: 1 STARTs per batch
+    1 x (n = 1 images, kc = 16 channels): n limited by remaining images; kc limited by K + OUT
+    STARTs (n0, n, k0, kc): (0, 1, 0, 16)
+segment 3: conv3
+  conv3: 1 STARTs per batch
+    1 x (n = 1 images, kc = 16 channels): n limited by remaining images; kc limited by K
+    STARTs (n0, n, k0, kc): (0, 1, 0, 16)
+segment 4: fc1 + fc2
+  fc1: 2 STARTs per batch
+    1 x (n = 1 images, kc = 16 channels): n limited by remaining images; kc limited by FILT
+    STARTs (n0, n, k0, kc): (0, 1, 0, 16), (0, 1, 16, 16)
+  fc2: 1 STARTs per batch
+    1 x (n = 1 images, kc = 2 channels): n limited by remaining images; kc limited by K
+    STARTs (n0, n, k0, kc): (0, 1, 0, 2)

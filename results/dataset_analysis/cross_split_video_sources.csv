@@ -1,0 +1,10 @@
+video_source,split
+grass2_MP4,"test,train,valid"
+grass3_MP4,"test,train,valid"
+grass4_trim_MP4,"test,train,valid"
+grass5_trim_MP4,"test,train,valid"
+grass5again_MP4,"test,train,valid"
+sand2_trim_MP4,"test,train,valid"
+sand3_MP4,"test,train,valid"
+sand4_mov,"test,train,valid"
+sand5_mov,"test,train,valid"

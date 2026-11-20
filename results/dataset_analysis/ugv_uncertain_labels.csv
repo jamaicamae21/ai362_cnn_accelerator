@@ -1,0 +1,17 @@
+sample_id,split,image_path,filename,label
+N0001,train,data\train\images\grass2_MP4-0_jpg.rf.b9d102d10d7857622f5c3fe0bf74e38f.jpg,grass2_MP4-0_jpg.rf.b9d102d10d7857622f5c3fe0bf74e38f.jpg,1
+N0061,train,data\train\images\grass2_MP4-170_jpg.rf.9af3dd60888802c26a1819231666e80a.jpg,grass2_MP4-170_jpg.rf.9af3dd60888802c26a1819231666e80a.jpg,1
+N0062,train,data\train\images\grass2_MP4-172_jpg.rf.819d4ab5659116fe240740a9f03b0f65.jpg,grass2_MP4-172_jpg.rf.819d4ab5659116fe240740a9f03b0f65.jpg,0
+N0144,train,data\train\images\grass3_MP4-272_jpg.rf.62ac4e26ef5b614bd43538d22a83e645.jpg,grass3_MP4-272_jpg.rf.62ac4e26ef5b614bd43538d22a83e645.jpg,1
+N0159,train,data\train\images\grass4_trim_MP4-5_jpg.rf.94ce97e86246714725a3f93f24bc5bd0.jpg,grass4_trim_MP4-5_jpg.rf.94ce97e86246714725a3f93f24bc5bd0.jpg,1
+N0160,train,data\train\images\grass4_trim_MP4-7_jpg.rf.ff37d107328294fa590de7658ec99ab9.jpg,grass4_trim_MP4-7_jpg.rf.ff37d107328294fa590de7658ec99ab9.jpg,1
+N0162,train,data\train\images\grass5_trim_MP4-195_jpg.rf.e465d8d212b76c02703daea978d80e8c.jpg,grass5_trim_MP4-195_jpg.rf.e465d8d212b76c02703daea978d80e8c.jpg,1
+N0163,train,data\train\images\grass5_trim_MP4-196_jpg.rf.c0fad2a644c8e7882b30aec8847816fb.jpg,grass5_trim_MP4-196_jpg.rf.c0fad2a644c8e7882b30aec8847816fb.jpg,0
+N0177,train,data\train\images\grass5_trim_MP4-223_jpg.rf.e34075f612ffb84f46be3940ff7eba9b.jpg,grass5_trim_MP4-223_jpg.rf.e34075f612ffb84f46be3940ff7eba9b.jpg,0
+N0178,train,data\train\images\grass5_trim_MP4-351_jpg.rf.bbec93fe4fe10d4518b31e4bb348b2a8.jpg,grass5_trim_MP4-351_jpg.rf.bbec93fe4fe10d4518b31e4bb348b2a8.jpg,0
+N0193,train,data\train\images\sand3_MP4-7_jpg.rf.4adb971a5b41383af153a208ac5bf7cb.jpg,sand3_MP4-7_jpg.rf.4adb971a5b41383af153a208ac5bf7cb.jpg,0
+N0209,train,data\train\images\sand4_mov-29_jpg.rf.9587f1f0a7efad6e4494b170277b787a.jpg,sand4_mov-29_jpg.rf.9587f1f0a7efad6e4494b170277b787a.jpg,0
+N0230,valid,data\valid\images\grass2_MP4-171_jpg.rf.3250c958f402825c4810e2ee6483fc09.jpg,grass2_MP4-171_jpg.rf.3250c958f402825c4810e2ee6483fc09.jpg,0
+N0243,valid,data\valid\images\grass2_MP4-224_jpg.rf.094caecc5f3f99f926f7c915785d9b0b.jpg,grass2_MP4-224_jpg.rf.094caecc5f3f99f926f7c915785d9b0b.jpg,1
+N0281,valid,data\valid\images\sand4_mov-30_jpg.rf.c98408f3d380ba817f14620c24db53fd.jpg,sand4_mov-30_jpg.rf.c98408f3d380ba817f14620c24db53fd.jpg,0
+N0301,test,data\test\images\sand3_MP4-12_jpg.rf.81f9232ca90430f4008149dcc7479461.jpg,sand3_MP4-12_jpg.rf.81f9232ca90430f4008149dcc7479461.jpg,1

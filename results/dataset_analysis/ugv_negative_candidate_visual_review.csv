@@ -1,0 +1,304 @@
+candidate_id,split,provisional_label,review_status,notes
+N0001,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0002,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0003,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0004,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0005,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0006,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0007,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0008,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0009,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0010,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0011,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0012,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0013,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0014,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0015,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0016,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0017,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0018,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0019,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0020,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0021,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0022,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0023,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0024,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0025,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0026,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0027,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0028,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0029,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0030,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0031,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0032,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0033,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0034,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0035,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0036,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0037,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0038,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0039,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0040,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0041,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0042,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0043,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0044,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0045,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0046,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0047,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0048,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0049,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0050,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0051,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0052,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0053,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0054,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0055,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0056,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0057,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0058,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0059,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0060,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0061,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0062,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0063,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0064,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0065,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0066,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0067,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0068,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0069,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0070,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0071,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0072,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0073,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0074,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0075,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0076,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0077,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0078,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0079,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0080,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0081,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0082,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0083,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0084,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0085,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0086,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0087,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0088,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0089,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0090,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0091,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0092,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0093,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0094,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0095,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0096,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0097,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0098,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0099,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0100,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0101,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0102,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0103,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0104,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0105,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0106,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0107,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0108,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0109,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0110,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0111,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0112,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0113,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0114,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0115,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0116,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0117,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0118,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0119,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0120,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0121,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0122,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0123,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0124,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0125,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0126,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0127,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0128,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0129,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0130,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0131,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0132,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0133,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0134,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0135,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0136,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0137,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0138,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0139,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0140,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0141,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0142,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0143,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0144,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0145,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0146,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0147,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0148,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0149,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0150,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0151,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0152,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0153,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0154,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0155,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0156,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0157,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0158,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0159,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0160,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0161,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0162,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0163,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0164,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0165,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0166,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0167,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0168,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0169,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0170,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0171,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0172,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0173,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0174,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0175,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0176,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0177,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0178,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0179,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0180,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0181,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0182,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0183,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0184,train,1,visual_positive,Recognizable UGV component visible; verify original image
+N0185,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0186,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0187,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0188,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0189,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0190,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0191,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0192,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0193,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0194,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0195,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0196,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0197,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0198,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0199,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0200,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0201,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0202,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0203,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0204,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0205,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0206,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0207,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0208,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0209,train,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0210,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0211,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0212,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0213,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0214,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0215,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0216,train,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0217,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0218,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0219,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0220,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0221,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0222,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0223,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0224,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0225,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0226,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0227,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0228,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0229,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0230,valid,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0231,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0232,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0233,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0234,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0235,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0236,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0237,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0238,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0239,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0240,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0241,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0242,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0243,valid,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0244,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0245,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0246,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0247,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0248,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0249,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0250,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0251,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0252,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0253,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0254,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0255,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0256,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0257,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0258,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0259,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0260,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0261,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0262,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0263,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0264,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0265,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0266,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0267,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0268,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0269,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0270,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0271,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0272,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0273,valid,1,visual_positive,Recognizable UGV component visible; verify original image
+N0274,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0275,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0276,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0277,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0278,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0279,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0280,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0281,valid,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0282,valid,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0283,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0284,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0285,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0286,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0287,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0288,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0289,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0290,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0291,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0292,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0293,test,1,visual_positive,Recognizable UGV component visible; verify original image
+N0294,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0295,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0296,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0297,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0298,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0299,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0300,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0301,test,,needs_full_resolution_review,Small or ambiguous edge fragment; inspect original image
+N0302,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image
+N0303,test,0,visual_negative,No recognizable UGV in contact sheet; verify original image

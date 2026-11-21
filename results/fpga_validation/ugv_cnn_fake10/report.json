@@ -1,0 +1,1053 @@
+{
+  "exit_code": 0,
+  "bit_exact": true,
+  "first_mismatch": null,
+  "starts": [
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        1,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        2,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        3,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        3,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        4,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        4,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        5,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        5,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        6,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        6,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        7,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        7,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        8,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        8,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        9,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        9,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 0.42184925236496795
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        0,
+        2,
+        0,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        0,
+        2,
+        8,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        2,
+        2,
+        0,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        2,
+        2,
+        8,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        4,
+        2,
+        0,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        4,
+        2,
+        8,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        6,
+        2,
+        0,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        6,
+        2,
+        8,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        8,
+        2,
+        0,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        8,
+        2,
+        8,
+        8
+      ],
+      "macs": 1179648,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 1.1249313396399145
+    },
+    {
+      "segment": "conv3",
+      "layer": "conv3",
+      "batch": 0,
+      "split": [
+        0,
+        4,
+        0,
+        16
+      ],
+      "macs": 2359296,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 2.249862679279829
+    },
+    {
+      "segment": "conv3",
+      "layer": "conv3",
+      "batch": 0,
+      "split": [
+        4,
+        4,
+        0,
+        16
+      ],
+      "macs": 2359296,
+      "busy_cycles": 16385,
+      "active_cycles": 16385,
+      "busy_ms": 0.3440850044731051,
+      "active_ms": 0.3440850044731051,
+      "utilization": 2.249862679279829
+    },
+    {
+      "segment": "conv3",
+      "layer": "conv3",
+      "batch": 0,
+      "split": [
+        8,
+        2,
+        0,
+        16
+      ],
+      "macs": 1179648,
+      "busy_cycles": 8193,
+      "active_cycles": 8193,
+      "busy_ms": 0.17205300223668904,
+      "active_ms": 0.17205300223668904,
+      "utilization": 2.2497253753203954
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc1",
+      "batch": 0,
+      "split": [
+        0,
+        10,
+        0,
+        16
+      ],
+      "macs": 163840,
+      "busy_cycles": 161,
+      "active_cycles": 161,
+      "busy_ms": 0.0033810000439530004,
+      "active_ms": 0.0033810000439530004,
+      "utilization": 15.900621118012422
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc1",
+      "batch": 0,
+      "split": [
+        0,
+        10,
+        16,
+        16
+      ],
+      "macs": 163840,
+      "busy_cycles": 161,
+      "active_cycles": 161,
+      "busy_ms": 0.0033810000439530004,
+      "active_ms": 0.0033810000439530004,
+      "utilization": 15.900621118012422
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc2",
+      "batch": 0,
+      "split": [
+        0,
+        10,
+        0,
+        2
+      ],
+      "macs": 640,
+      "busy_cycles": 21,
+      "active_cycles": 21,
+      "busy_ms": 0.00044100000573300005,
+      "active_ms": 0.00044100000573300005,
+      "utilization": 0.47619047619047616
+    }
+  ],
+  "host_ops_s": 0.006886899936944246,
+  "link_s": 2.2831105997320265,
+  "wall_s": 2.6152886999771,
+  "ms_per_image": 261.52886999771,
+  "accuracy": 0.9,
+  "mode": "chained",
+  "build": {
+    "rows": 8,
+    "cols": 8,
+    "out_ports": 1,
+    "addr_width": 14,
+    "m0_width": 31,
+    "mem_aw": 28,
+    "block_words": 256,
+    "clk_hz": 47619047,
+    "version": 65537,
+    "wireouts": true
+  },
+  "findings": [
+    "WARNING BUILD [build]: 4x4 meets timing at CLK_ACC_DIVIDE 21; 8x8 needed 36 (it failed at 32). Fix: check WNS >= 0 in timing.txt and raise CLK_ACC_DIVIDE if it is negative"
+  ],
+  "images": 10,
+  "plan": {
+    "B": 10,
+    "stamp_words": 72,
+    "layers": {
+      "conv1": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            4,
+            4
+          ],
+          [
+            1,
+            1,
+            0,
+            4
+          ],
+          [
+            1,
+            1,
+            4,
+            4
+          ],
+          [
+            2,
+            1,
+            0,
+            4
+          ],
+          [
+            2,
+            1,
+            4,
+            4
+          ],
+          [
+            3,
+            1,
+            0,
+            4
+          ],
+          [
+            3,
+            1,
+            4,
+            4
+          ],
+          [
+            4,
+            1,
+            0,
+            4
+          ],
+          [
+            4,
+            1,
+            4,
+            4
+          ],
+          [
+            5,
+            1,
+            0,
+            4
+          ],
+          [
+            5,
+            1,
+            4,
+            4
+          ],
+          [
+            6,
+            1,
+            0,
+            4
+          ],
+          [
+            6,
+            1,
+            4,
+            4
+          ],
+          [
+            7,
+            1,
+            0,
+            4
+          ],
+          [
+            7,
+            1,
+            4,
+            4
+          ],
+          [
+            8,
+            1,
+            0,
+            4
+          ],
+          [
+            8,
+            1,
+            4,
+            4
+          ],
+          [
+            9,
+            1,
+            0,
+            4
+          ],
+          [
+            9,
+            1,
+            4,
+            4
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            4,
+            1,
+            4
+          ],
+          [
+            5,
+            1,
+            4
+          ],
+          [
+            6,
+            1,
+            4
+          ],
+          [
+            7,
+            1,
+            4
+          ],
+          [
+            8,
+            1,
+            4
+          ],
+          [
+            9,
+            1,
+            4
+          ]
+        ],
+        "n_limits": [
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "remaining images + FEAT"
+        ],
+        "kc_limits": [
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT"
+        ]
+      },
+      "conv2": {
+        "starts": [
+          [
+            0,
+            2,
+            0,
+            8
+          ],
+          [
+            0,
+            2,
+            8,
+            8
+          ],
+          [
+            2,
+            2,
+            0,
+            8
+          ],
+          [
+            2,
+            2,
+            8,
+            8
+          ],
+          [
+            4,
+            2,
+            0,
+            8
+          ],
+          [
+            4,
+            2,
+            8,
+            8
+          ],
+          [
+            6,
+            2,
+            0,
+            8
+          ],
+          [
+            6,
+            2,
+            8,
+            8
+          ],
+          [
+            8,
+            2,
+            0,
+            8
+          ],
+          [
+            8,
+            2,
+            8,
+            8
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            2,
+            8
+          ],
+          [
+            4,
+            2,
+            8
+          ],
+          [
+            6,
+            2,
+            8
+          ],
+          [
+            8,
+            2,
+            8
+          ]
+        ],
+        "n_limits": [
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "FEAT",
+          "remaining images + FEAT"
+        ],
+        "kc_limits": [
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT",
+          "OUT"
+        ]
+      },
+      "conv3": {
+        "starts": [
+          [
+            0,
+            4,
+            0,
+            16
+          ],
+          [
+            4,
+            4,
+            0,
+            16
+          ],
+          [
+            8,
+            2,
+            0,
+            16
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            8,
+            2,
+            16
+          ]
+        ],
+        "n_limits": [
+          "FEAT",
+          "FEAT",
+          "remaining images"
+        ],
+        "kc_limits": [
+          "K + OUT",
+          "K + OUT",
+          "K"
+        ]
+      },
+      "fc1": {
+        "starts": [
+          [
+            0,
+            10,
+            0,
+            16
+          ],
+          [
+            0,
+            10,
+            16,
+            16
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            10,
+            16
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "FILT"
+        ]
+      },
+      "fc2": {
+        "starts": [
+          [
+            0,
+            10,
+            0,
+            2
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            10,
+            2
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "K"
+        ]
+      }
+    }
+  }
+}

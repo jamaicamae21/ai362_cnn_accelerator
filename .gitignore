@@ -37,7 +37,7 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
-.cache
+.cache/
 nosetests.xml
 coverage.xml
 *.cover
@@ -101,43 +101,70 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Model checkpoints and exported models
-# Pretrained and generated models are stored separately.
-*.pt
-*.pth
-*.onnx
-*.engine
-*.tflite
-*.torchscript
-
 # Dataset
-# UGV dataset hosted on Hugging Face:
+# Original UGV dataset is hosted on Hugging Face:
 # https://huggingface.co/datasets/itsjamaeppto/ugv-dataset
-# Keep local dataset files out of GitHub.
-data/
+# Exclude only root-level dataset directories.
+# Preserve src/data/ because it contains Python source code.
+/data/
+/datasets/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model checkpoints and exported models
+# Include trained FP32 checkpoints and quantized weights.
+# Do not globally ignore *.pth, *.pt, or *.npz.
+# Large model files may require Git LFS.
+
+# Ultralytics training and inference outputs
+# Exclude only generated directories at repository root.
+# Preserve src/training/ and results/training/.
+/runs/
+/train*/
+/predict*/
+/val*/
+
+# Generated FP32 inference outputs
+/results/fp32_inference/
+
+# Training and evaluation results
+# Keep training histories, metrics, and prediction figures.
+# results/training/
+# results/evaluation/
+# results/predictions/
+# results/fp32_test_evaluation/
+
+# FPGA export and validation results
+# Keep network definitions, INT8 weights, calibration,
+# quantization reports, and software validation results.
+#
+# results/fpga_export/ugv_cnn/net.json
+# results/fpga_export/ugv_cnn/weights.npz
+# results/fpga_export/ugv_cnn/inputs.npz
+# results/fpga_export/ugv_cnn/quantization_report.json
+# results/fpga_validation/
+#
+# inputs.npz contains processed validation images.
+# Uncomment the next rule to exclude these images:
+# /results/fpga_export/ugv_cnn/inputs.npz
 
 # Generated cache files
 *.cache
 
-# Ultralytics training and inference outputs
-runs/
-train*/
-predict*/
-val*/
-
-# Generated FP32 inference outputs
-results/fp32_inference/
-
-# FPGA simulation and synthesis artifacts
+# FPGA simulation artifacts
 *.vcd
 *.fst
 *.wdb
 *.jou
 *.pb
-*.bit
 *.dcp
-*.rpt
 *.str
+
+# FPGA bitstreams
+# Exclude generated bitstreams; preserve RTL source.
+*.bit
 
 # FPGA tool-generated directories
 .Xil/
@@ -146,6 +173,26 @@ results/fp32_inference/
 .ip_user_files/
 .sim/
 .runs/
+*.cache/
+*.hw/
+*.sim/
+*.runs/
+*.ip_user_files/
+
+# FPGA reports
+# Preserve text and JSON reports.
+*.rpt
+
+# Course-provided FPGA host tools
+# Keep excluded until redistribution is permitted.
+/tools/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
 
 # Operating system files
 .DS_Store

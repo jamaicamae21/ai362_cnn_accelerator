@@ -1,0 +1,80 @@
+{
+  "model": "UGV-CNN 64x64",
+  "quantization": "symmetric INT8",
+  "input_scale": 0.007874015748031496,
+  "m0_width": 31,
+  "activation_scales": {
+    "conv1": 0.008031238721111628,
+    "conv2": 0.009895809992091862,
+    "conv3": 0.050024809799795074,
+    "fc1": 0.10775988871657004
+  },
+  "layers": {
+    "conv1": {
+      "input_scale": 0.007874015748031496,
+      "weight_scale_min": 0.0014662493870952937,
+      "weight_scale_max": 0.0018340604981099526,
+      "weight_min": -127,
+      "weight_max": 127,
+      "bias_min": -10444,
+      "bias_max": 13349,
+      "output_scale": 0.008031238721111628,
+      "m0_min": 1580597949,
+      "m0_max": 1977093588,
+      "sh_min": 40,
+      "sh_max": 40
+    },
+    "conv2": {
+      "input_scale": 0.008031238721111628,
+      "weight_scale_min": 0.0009108793547772985,
+      "weight_scale_max": 0.003543291974255419,
+      "weight_min": -127,
+      "weight_max": 127,
+      "bias_min": -17267,
+      "bias_max": 10868,
+      "output_scale": 0.009895809992091862,
+      "m0_min": 1214571862,
+      "m0_max": 2131250996,
+      "sh_min": 39,
+      "sh_max": 41
+    },
+    "conv3": {
+      "input_scale": 0.009895809992091862,
+      "weight_scale_min": 0.0006462624809873386,
+      "weight_scale_max": 0.005656568553504043,
+      "weight_min": -127,
+      "weight_max": 127,
+      "bias_min": -11662,
+      "bias_max": 4411,
+      "output_scale": 0.050024809799795074,
+      "m0_min": 1124513462,
+      "m0_max": 1980334726,
+      "sh_min": 40,
+      "sh_max": 43
+    },
+    "fc1": {
+      "input_scale": 0.050024809799795074,
+      "weight_scale_min": 0.00028710070205485727,
+      "weight_scale_max": 0.0037845980933332067,
+      "weight_min": -127,
+      "weight_max": 127,
+      "bias_min": -2383,
+      "bias_max": 1128,
+      "output_scale": 0.10775988871657004,
+      "m0_min": 1093386262,
+      "m0_max": 2137255149,
+      "sh_min": 40,
+      "sh_max": 43
+    },
+    "fc2": {
+      "input_scale": 0.10775988871657004,
+      "weight_scale_min": 0.002337757058030977,
+      "weight_scale_max": 0.002337757058030977,
+      "weight_min": -127,
+      "weight_max": 110,
+      "bias_min": -400,
+      "bias_max": 563,
+      "logit_scale": 0.00025191644041979425
+    }
+  }
+}

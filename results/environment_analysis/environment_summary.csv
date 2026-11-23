@@ -1,0 +1,4 @@
+split,environment,total_images,absent_images,present_images,absent_recall,present_recall,accuracy,true_negatives,false_positives,false_negatives,true_positives
+train,grass,1105,195,910,0.9948717948717949,0.8989010989010989,0.9158371040723982,194,1,92,818
+train,sand,679,14,665,0.21428571428571427,1.0,0.9837997054491899,3,11,0,665
+valid,grass,275,28,247,0.9642857142857143,0.9352226720647774,0.9381818181818182,27,1,16,231

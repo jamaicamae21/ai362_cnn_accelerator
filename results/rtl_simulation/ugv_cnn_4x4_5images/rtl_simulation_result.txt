@@ -1,0 +1,41 @@
+Experiment: Extended RTL Verification (4x4)
+Date: December 3, 2026
+Simulator: Icarus Verilog 13.0
+Model: INT8 UGV-CNN
+Validation images: 5
+
+Hardware configuration:
+ROWS = 4
+COLS = 4
+ADDR_WIDTH = 14
+M0_WIDTH = 31
+OUT_PORTS = 1
+MEM_AW = 20
+MEM_INFLIGHT = 4
+STAMP_ADDR = 364402
+Proposed CLK_ACC_DIVIDE = 21
+
+Simulation command:
+vvp -n tb_host_if_sim.vvp +tag=sim +seed=1
+
+Results:
+Input words: 166144
+Verified output words: 266752
+Total simulation cycles: 3353610
+Average cycles per image: 670722
+Simulated elapsed time: 33.53610 ms
+Verification status: PASS
+
+Comparison with 8x8 configuration:
+8x8 execution cycles: 2896316
+Difference in cycles: 457294
+Cycle-count reduction using 8x8: 13.64%
+Relative cycle-count speedup: 1.158x
+
+Conclusion:
+The 4x4 SystemVerilog accelerator successfully executed the generated five-image INT8 CNN workload and passed reference output verification. Both array configurations demonstrated numerical correctness for the evaluated workload.
+
+Limitations:
+Only five validation images were evaluated.
+Simulation time does not represent measured physical FPGA latency.
+Resource utilization, timing closure, and physical FPGA performance remain to be evaluated.

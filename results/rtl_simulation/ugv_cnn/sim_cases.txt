@@ -1,0 +1,6 @@
+0 upload
+0 conv1
+32768 conv2
+49152 conv3
+53248 fc2
+53504 stamps

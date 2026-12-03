@@ -1,0 +1,44 @@
+Experiment: Extended RTL Verification (8x8)
+Date: December 3, 2026
+Simulator: Icarus Verilog 13.0
+Model: INT8 UGV-CNN
+Validation images: 5
+
+Hardware configuration:
+ROWS = 8
+COLS = 8
+ADDR_WIDTH = 14
+M0_WIDTH = 31
+OUT_PORTS = 1
+MEM_AW = 20
+MEM_INFLIGHT = 4
+STAMP_ADDR = 364402
+Proposed CLK_ACC_DIVIDE = 36
+
+Simulation command:
+vvp -n tb_host_if_sim.vvp +tag=sim +seed=1
+
+Results:
+Input words: 166144
+Verified output words: 266752
+Total simulation cycles: 2896316
+Average cycles per image: 579263.2
+Simulated elapsed time: 28.96316 ms
+Verification status: PASS
+
+Original simulation output:
+WARNING: tb_host_if.sv:233: $readmemh(sim_in.hex): Not enough words in the file for the requested range [0:1048575].
+WARNING: tb_host_if.sv:234: $readmemh(sim_exp.hex): Not enough words in the file for the requested range [0:1048575].
+PASS 8x8: 166144 in words, 266752 out words, 2896316 cycles
+tb_host_if.sv:290: $finish called at 28963160000 (1ps)
+
+Conclusion:
+The 8x8 SystemVerilog accelerator successfully
+executed the generated five-image INT8 CNN workload
+and passed reference output verification.
+
+Limitations:
+Only five validation images were evaluated.
+Simulated elapsed time does not represent actual
+physical FPGA inference latency.
+FPGA synthesis and timing closure remain pending.

@@ -1,0 +1,41 @@
+Project: FPGA-Based Acceleration of a Lightweight CNN for UGV Classification in Aerial Images
+Date: December 3, 2026
+
+Simulator: Icarus Verilog 13.0 (MSYS2 UCRT64)
+Simulation type: SystemVerilog RTL simulation
+Model: Lightweight UGV-CNN (INT8)
+Validation images: 1
+
+Hardware configuration:
+ROWS = 8
+COLS = 8
+ADDR_WIDTH = 14
+M0_WIDTH = 31
+OUT_PORTS = 1
+MEM_AW = 20
+MEM_INFLIGHT = 4
+STAMP_ADDR = 102258
+
+Simulation command:
+vvp -n tb_host_if_sim.vvp +tag=sim +seed=1
+
+Observed output:
+WARNING: tb_host_if.sv:234: $readmemh(sim_in.hex): Not enough words in the file for the requested range [0:1048575].
+WARNING: tb_host_if.sv:235: $readmemh(sim_exp.hex): Not enough words in the file for the requested range [0:1048575].
+PASS 8x8: 63744 in words, 53760 out words, 701735 cycles
+tb_host_if.sv:291: $finish called at 7017350000 (1ps)
+
+Result: PASS
+
+Conclusion:
+The SystemVerilog accelerator successfully executed the
+generated INT8 CNN workload for one validation image.
+The testbench verified the outputs against the expected
+reference values.
+
+Limitations:
+Only one validation image was evaluated.
+Physical FPGA deployment and timing closure remain pending.
+The simulated elapsed time is not measured FPGA latency.
+The generated testbench contains a compatibility modification.
+The original Lab 06 accelerator RTL remains unmodified.

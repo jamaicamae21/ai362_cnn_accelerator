@@ -1,0 +1,13 @@
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel_pkg.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\accel_ctrl.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\feat_addr_gen.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\feeder_mp.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\filt_addr_gen.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\output_router.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\output_stage.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\PE.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\spad_mp.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel\systolic_array_core.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\accel_top.sv
+D:\ai362\lab_exer\lab06\AI362_board_project\src\host_if.sv
+tb_host_if.sv

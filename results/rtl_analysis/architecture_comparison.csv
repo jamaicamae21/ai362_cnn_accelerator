@@ -1,0 +1,2 @@
+baseline,comparison,cycles_saved,cycle_reduction_percent,relative_cycle_speedup
+4x4,8x8,457294,13.635872984634467,1.1578881586125271

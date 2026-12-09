@@ -1,0 +1,9 @@
+src/accel/accel_ctrl.sv
+src/accel/feat_addr_gen.sv
+src/accel/feeder_mp.sv
+src/accel/filt_addr_gen.sv
+src/accel/output_router.sv
+src/accel/output_stage.sv
+src/accel/PE.sv
+src/accel/spad_mp.sv
+src/accel/systolic_array_core.sv

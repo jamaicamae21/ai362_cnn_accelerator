@@ -1,0 +1,4 @@
+architecture,logical_nets,nets_not_needing_routing,internally_routed_nets,nets_with_no_loads,routable_nets,fully_routed_nets,unrouted_nets,routing_errors,routing_completion_percent,routing_status
+B,55996,21968,21483,485,34028,34028,0,0,100.0,PASS
+P,33296,11219,10734,485,22077,22077,0,0,100.0,PASS
+H,33319,11205,10720,485,22114,22114,0,0,100.0,PASS

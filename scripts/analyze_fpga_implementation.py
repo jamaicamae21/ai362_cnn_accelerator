@@ -1,191 +1,44 @@
-"""
-FPGA Implementation Analysis
-
-Project:
-FPGA-Based Acceleration of a Lightweight CNN
-for UGV Classification in Aerial Images
-
-Purpose:
-Compare the post-implementation results of the
-4x4 and 8x8 systolic array architectures.
-
-The results represent Vivado post-route analysis,
-not measured physical FPGA inference performance.
-"""
-
-import re
+"""Consolidated B/P/H FPGA implementation analysis."""
 from pathlib import Path
-
-import pandas as pd
+import re
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
-
-# Project directories
-
 ROOT = Path(__file__).resolve().parents[1]
-HARDWARE_DIR = ROOT / "hardware"
-OUTPUT_DIR = ROOT / "results" / "hardware_analysis"
-
+OUTPUT_DIR = ROOT / "results" / "hardware_bph_analysis"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-
-# FPGA architecture configurations
-
-CONFIGS = {
-    "4x4": {
-        "report_dir": HARDWARE_DIR / "build_4x4" / "build",
-        "rows": 4,
-        "cols": 4,
-        "clock_divider": 21,
-        "address_width": 14,
-    },
-    "8x8": {
-        "report_dir": HARDWARE_DIR / "build_8x8" / "build",
-        "rows": 8,
-        "cols": 8,
-        "clock_divider": 40,
-        "address_width": 14,
-    },
-}
-
-INITIAL_8X8_DIR = (
-    HARDWARE_DIR / "build_8x8" / "build_div36"
-)
-
-
-# Visualization settings
-
-plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "font.size": 11,
-    "axes.titlesize": 14,
-    "axes.labelsize": 12,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "figure.dpi": 150,
-    "savefig.dpi": 300,
-})
-
-COLORS = {
-    "4x4": "#4472C4",
-    "8x8": "#ED7D31",
-}
-
-NUMBER = r"[-+]?\d[\d,]*(?:\.\d+)?"
-
-
-# Utility functions
+CONFIGS = {v: dict(report_dir=ROOT / "hardware" / folder / "build", rows=n, cols=n, address_width=14, clock_divider=d) for v,folder,n,d in [("B","build_8x8",8,40),("P","build_4x4",4,21),("H","build_4x4_optimized",4,21)]}
+INITIAL_8X8_DIR = ROOT / "hardware/build_8x8/build_div36"
+COLORS = {"B":"#64748B", "P":"#2563EB", "H":"#16836B"}
+NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)"
+plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":11, "axes.spines.top":False, "axes.spines.right":False, "axes.titleweight":"bold"})
 
 def read_report(path):
-    """Read a Vivado report and check its existence."""
-
-    if not path.is_file():
-        raise FileNotFoundError(
-            f"Required report not found: {path}"
-        )
-
-    return path.read_text(
-        encoding="utf-8",
-        errors="replace",
-    )
-
+    return path.read_text(encoding="utf-8", errors="replace")
 
 def to_number(value):
-    """Convert report values into numeric values."""
-
     return float(value.replace(",", ""))
 
+def save_table(df, name):
+    df.to_csv(OUTPUT_DIR / name, index=False)
 
-def save_table(df, filename):
-    """Save a DataFrame as a CSV file."""
-
-    path = OUTPUT_DIR / filename
-    df.to_csv(path, index=False)
-
-    print(f"Saved: {path.name}")
-
-
-def save_figure(fig, filename):
-    """Save figures in PNG and vector PDF formats."""
-
+def save_figure(fig, name):
     fig.tight_layout()
-
-    fig.savefig(
-        OUTPUT_DIR / f"{filename}.png",
-        dpi=300,
-        bbox_inches="tight",
-    )
-
-    fig.savefig(
-        OUTPUT_DIR / f"{filename}.pdf",
-        bbox_inches="tight",
-    )
-
+    fig.savefig(OUTPUT_DIR / (name + ".png"), dpi=300, bbox_inches="tight")
+    fig.savefig(OUTPUT_DIR / (name + ".pdf"), bbox_inches="tight")
     plt.close(fig)
 
-    print(f"Saved: {filename}.png")
-    print(f"Saved: {filename}.pdf")
-
-
-# Resource utilization extraction
-
 def extract_resource(text, aliases):
-    """
-    Extract used resources, available resources,
-    and utilization percentage from a Vivado table.
-    """
-
     for line in text.splitlines():
-
-        if not line.strip().startswith("|"):
-            continue
-
-        cells = [
-            cell.strip()
-            for cell in line.strip().strip("|").split("|")
-        ]
-
-        if len(cells) < 5:
-            continue
-
-        resource_name = cells[0].replace("*", "").strip()
-
-        if resource_name not in aliases:
-            continue
-
-        try:
-            used = to_number(cells[1])
-            available = to_number(cells[-2])
-            utilization = to_number(cells[-1])
-
-            return {
-                "used": used,
-                "available": available,
-                "utilization_percent": utilization,
-            }
-
-        except ValueError:
-            continue
-
-    raise ValueError(
-        f"Resource not found in utilization report: {aliases}"
-    )
-
+        fields = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(fields) >= 6 and fields[0] in aliases:
+            return dict(used=to_number(fields[1]), available=to_number(fields[4]), utilization_percent=to_number(fields[5]))
+    raise ValueError(f"Resource not found: {aliases}")
 
 def parse_utilization(report_dir, architecture):
-    """Extract primary FPGA resource utilization."""
-
     text = read_report(report_dir / "util.rpt")
-
-    resources = {
-        "LUT": ["Slice LUTs", "CLB LUTs"],
-        "FF": ["Slice Registers", "CLB Registers"],
-        "BRAM": ["Block RAM Tile"],
-        "DSP": ["DSPs"],
-        "Slice": ["Slice", "Slices"],
-    }
-
+    resources = {"LUT":["Slice LUTs"], "FF":["Slice Registers"], "BRAM":["Block RAM Tile"], "DSP":["DSPs"], "Slice":["Slice"], "IOB":["Bonded IOB"]}
     records = []
 
     for resource, aliases in resources.items():
@@ -673,306 +526,114 @@ def parse_cdc(report_dir, architecture):
     }
 
 
-# Visualization functions
+# Visualization functions (report extraction and calculations unchanged)
+LABELS = ["B: Baseline\n8×8", "P: Parameter\n4×4", "H: RTL optimized\n4×4"]
+LEGEND = ["B: Baseline (8×8)", "P: Parameter (4×4)", "H: RTL optimized (4×4)"]
+INK = "#1e293b"
+plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":11,
+    "axes.labelcolor":INK, "text.color":INK, "xtick.color":"#334155",
+    "ytick.color":"#334155", "axes.edgecolor":"#64748b", "pdf.fonttype":42,
+    "axes.titleweight":"bold", "figure.facecolor":"white"})
+
+def chart(title, subtitle, size=(8,5), axis="y"):
+    fig, ax = plt.subplots(figsize=size)
+    fig.suptitle(title, fontsize=17, fontweight="bold", y=.98)
+    ax.set_title(subtitle, fontsize=10, fontweight="normal", color="#64748b", pad=15)
+    ax.grid(axis=axis, color="#dbe2ea", linestyle="--", linewidth=.8)
+    ax.set_axisbelow(True)
+    return fig, ax
+
+def ordered(df):
+    return df.set_index("architecture").loc[list(CONFIGS)]
+
+def labels(ax):
+    ax.set_xticks(range(3), LABELS)
+
+def legend(ax):
+    ax.legend(loc="upper center", bbox_to_anchor=(.5,-.12), ncol=3, frameon=False, fontsize=9)
 
 def plot_resource_utilization(df):
-    """Compare FPGA resource utilization percentages."""
-
-    resources = ["LUT", "FF", "BRAM", "DSP", "Slice"]
-
-    pivot = df.pivot(
-        index="resource",
-        columns="architecture",
-        values="utilization_percent",
-    ).reindex(resources)
-
-    x = np.arange(len(resources))
-    width = 0.35
-
-    fig, ax = plt.subplots(figsize=(10, 5.5))
-
-    for index, architecture in enumerate(CONFIGS):
-
-        offset = (index - 0.5) * width
-
-        bars = ax.bar(
-            x + offset,
-            pivot[architecture],
-            width,
-            label=architecture,
-            color=COLORS[architecture],
-        )
-
-        ax.bar_label(
-            bars,
-            fmt="%.2f%%",
-            padding=3,
-            fontsize=9,
-        )
-
-    ax.set_title("FPGA Resource Utilization")
-    ax.set_ylabel("Device utilization (%)")
-    ax.set_xticks(x, resources)
-    ax.set_ylim(0, 110)
-
-    ax.axhline(
-        100,
-        color="gray",
-        linestyle="--",
-        linewidth=1,
-        label="Device capacity",
-    )
-
-    ax.legend()
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "resource_utilization")
-
+    resources = ["LUT", "FF", "BRAM", "DSP", "Slice", "IOB"]
+    pivot = df.pivot(index="resource", columns="architecture", values="utilization_percent").loc[resources]
+    fig, ax = chart("FPGA Resource Utilization", "Whole-design post-route utilization | Percentage of device capacity", (9,7), "x")
+    y = np.arange(len(resources)); w=.23
+    for i,v in enumerate(CONFIGS):
+        bars=ax.barh(y+(i-1)*w,pivot[v],height=w*.88,color=COLORS[v],label=LEGEND[i])
+        ax.bar_label(bars,fmt="%.2f%%",padding=4,fontsize=9)
+    ax.set_yticks(y,resources); ax.invert_yaxis(); ax.set_xlim(0,108)
+    ax.axvline(100,color="#64748b",linestyle="--",linewidth=1)
+    ax.set_xlabel("Device utilization (%)"); legend(ax)
+    save_figure(fig,"resource_utilization")
 
 def plot_clock_frequency(df):
-    """Compare final timing-closed clock frequencies."""
-
-    fig, ax = plt.subplots(figsize=(6.5, 5))
-
-    bars = ax.bar(
-        df["architecture"],
-        df["clock_frequency_mhz"],
-        color=[
-            COLORS[name]
-            for name in df["architecture"]
-        ],
-        width=0.5,
-    )
-
-    ax.bar_label(
-        bars,
-        fmt="%.2f MHz",
-        padding=5,
-    )
-
-    ax.set_title("Accelerator Clock Frequency")
-    ax.set_ylabel("Frequency (MHz)")
-    ax.set_xlabel("Systolic array architecture")
-    ax.set_ylim(
-        0,
-        df["clock_frequency_mhz"].max() * 1.2,
-    )
-
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "clock_frequency")
-
+    d=ordered(df); fig,ax=chart("Accelerator Clock Frequency", "Final timing-closed operating configurations")
+    bars=ax.bar(range(3),d.clock_frequency_mhz,color=list(COLORS.values()),width=.55)
+    ax.bar_label(bars,fmt="%.2f MHz",padding=7,fontweight="bold")
+    labels(ax); ax.set_ylabel("Frequency (MHz)"); ax.set_ylim(0,d.clock_frequency_mhz.max()*1.24)
+    save_figure(fig,"clock_frequency")
 
 def plot_timing_slack(df):
-    """Compare overall and accelerator timing slack."""
-
-    metrics = [
-        "wns_ns",
-        "accelerator_wns_ns",
-        "whs_ns",
-    ]
-
-    labels = [
-        "Overall WNS",
-        "Accelerator WNS",
-        "Overall WHS",
-    ]
-
-    x = np.arange(len(metrics))
-    width = 0.35
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    for index, architecture in enumerate(CONFIGS):
-
-        row = df.loc[
-            df["architecture"] == architecture
-        ].iloc[0]
-
-        values = [
-            row[metric] for metric in metrics
-        ]
-
-        bars = ax.bar(
-            x + (index - 0.5) * width,
-            values,
-            width,
-            color=COLORS[architecture],
-            label=architecture,
-        )
-
-        ax.bar_label(
-            bars,
-            fmt="%.3f",
-            padding=4,
-        )
-
-    ax.axhline(0, color="black", linewidth=1)
-    ax.set_xticks(x, labels)
-    ax.set_title("Post-Route Timing Slack")
-    ax.set_ylabel("Slack (ns)")
-    ax.set_ylim(
-        0,
-        df[metrics].max().max() * 1.25,
-    )
-
-    ax.legend()
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "timing_slack")
-
+    d=ordered(df); metrics=["wns_ns","accelerator_wns_ns","whs_ns","accelerator_whs_ns"]
+    fig,ax=chart("Post-Route Timing Slack", "Positive slack indicates that the reported timing constraints are met", (10,5.5))
+    x=np.arange(4); w=.24
+    for i,v in enumerate(CONFIGS):
+        bars=ax.bar(x+(i-1)*w,d.loc[v,metrics].astype(float),width=w*.9,color=COLORS[v],label=LEGEND[i])
+        ax.bar_label(bars,fmt="%.3f",padding=4,fontsize=9)
+    ax.set_xticks(x,["Overall WNS","Accelerator WNS","Overall WHS","Accelerator WHS"])
+    ax.set_ylabel("Slack (ns)"); ax.set_ylim(min(0,d[metrics].min().min()*1.2),d[metrics].max().max()*1.28); legend(ax)
+    save_figure(fig,"timing_slack")
 
 def plot_routing_complexity(df):
-    """Compare logical net distributions."""
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    categories = [
-        (
-            "fully_routed_nets",
-            "Fully routed",
-            "#4472C4",
-        ),
-        (
-            "internally_routed_nets",
-            "Internally routed",
-            "#70AD47",
-        ),
-        (
-            "nets_with_no_loads",
-            "No loads",
-            "#FFC000",
-        ),
-    ]
-
-    bottom = np.zeros(len(df))
-
-    for column, label, color in categories:
-
-        values = df[column].to_numpy()
-
-        ax.bar(
-            df["architecture"],
-            values,
-            bottom=bottom,
-            label=label,
-            color=color,
-            width=0.5,
-        )
-
-        bottom += values
-
-    for index, total in enumerate(bottom):
-
-        ax.text(
-            index,
-            total + 700,
-            f"{int(total):,}",
-            ha="center",
-        )
-
-    ax.set_title("FPGA Routing Complexity")
-    ax.set_ylabel("Number of logical nets")
-    ax.set_ylim(0, max(bottom) * 1.2)
-    ax.legend()
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "routing_complexity")
-
+    d=ordered(df); fig,ax=chart("FPGA Routing Complexity", f"Routing errors: {d.routing_errors.sum()} across all three implementations")
+    bottom=np.zeros(3)
+    for col,label,color in [("fully_routed_nets","Fully routed","#2563eb"),("internally_routed_nets","Internally routed","#94a3b8"),("nets_with_no_loads","No loads","#eab308")]:
+        vals=d[col].to_numpy(); ax.bar(range(3),vals,bottom=bottom,width=.55,label=label,color=color); bottom+=vals
+    for i,total in enumerate(bottom): ax.annotate(f"{int(total):,}",(i,total),xytext=(0,6),textcoords="offset points",ha="center",fontweight="bold")
+    labels(ax); ax.set_ylabel("Number of logical nets"); ax.set_ylim(0,max(bottom)*1.22); legend(ax)
+    save_figure(fig,"routing_complexity")
 
 def plot_bus_skew(df):
-    """Compare actual bus skew against its constraint."""
-
-    fig, ax = plt.subplots(figsize=(7, 5))
-
-    bars = ax.bar(
-        df["architecture"],
-        df["maximum_actual_skew_ns"],
-        color=[
-            COLORS[name]
-            for name in df["architecture"]
-        ],
-        width=0.5,
-    )
-
-    ax.bar_label(
-        bars,
-        fmt="%.3f ns",
-        padding=5,
-    )
-
-    limit = df["minimum_requirement_ns"].min()
-
-    ax.axhline(
-        limit,
-        color="#C00000",
-        linestyle="--",
-        label=f"Constraint: {limit:.3f} ns",
-    )
-
-    ax.set_title("Maximum Bus Skew")
-    ax.set_ylabel("Bus skew (ns)")
-    ax.set_ylim(0, limit * 1.2)
-    ax.legend()
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "bus_skew_comparison")
-
+    d=ordered(df); limit=d.minimum_requirement_ns.min()
+    fig,ax=chart("Maximum Bus Skew", f"Violated constraints: {d.violated_constraints.sum()} across all three implementations")
+    bars=ax.bar(range(3),d.maximum_actual_skew_ns,width=.55,color=list(COLORS.values()))
+    ax.bar_label(bars,fmt="%.3f ns",padding=6,fontweight="bold")
+    ax.axhline(limit,color="#b45309",linestyle="--"); ax.text(2.4,limit+.2,f"Constraint: {limit:.3f} ns",ha="right",color="#92400e")
+    labels(ax); ax.set_ylabel("Bus skew (ns)"); ax.set_ylim(0,limit*1.18)
+    save_figure(fig,"bus_skew_comparison")
 
 def plot_timing_closure(df):
-    """Show the 8x8 timing improvement after clock adjustment."""
+    fig,ax=chart("8×8 Accelerator Timing Closure", "Initial timing failure and final clock-divider adjustment")
+    vals=df.accelerator_wns_ns.to_numpy(); x=np.arange(len(df))
+    bars=ax.bar(x,vals,width=.5,color=["#b91c1c" if v<0 else COLORS["B"] for v in vals])
+    ax.bar_label(bars,fmt="%+.3f ns",padding=6,fontweight="bold")
+    ax.set_xticks(x,[f"Divider {r.clock_divider}\n({r.clock_frequency_mhz:.2f} MHz)" for r in df.itertuples()]); ax.axhline(0,color=INK,linestyle="--")
+    ax.set_ylabel("Accelerator WNS (ns)"); ax.set_ylim(min(-.17,vals.min()-.15),max(vals)*1.25)
+    save_figure(fig,"timing_closure_8x8")
 
-    fig, ax = plt.subplots(figsize=(7.5, 5))
-
-    labels = [
-        f"Divider {row.clock_divider}\n"
-        f"({row.clock_frequency_mhz:.2f} MHz)"
-        for row in df.itertuples()
-    ]
-
-    values = df["accelerator_wns_ns"]
-
-    colors = [
-        "#C00000" if value < 0 else "#70AD47"
-        for value in values
-    ]
-
-    bars = ax.bar(
-        labels,
-        values,
-        color=colors,
-        width=0.5,
-    )
-
-    ax.bar_label(
-        bars,
-        fmt="%+.3f ns",
-        padding=5,
-    )
-
-    ax.axhline(
-        0,
-        color="black",
-        linewidth=1,
-        linestyle="--",
-    )
-
-    ax.set_title("8x8 Accelerator Timing Closure")
-    ax.set_ylabel("Accelerator WNS (ns)")
-    ax.set_ylim(
-        min(values.min() - 0.15, -0.15),
-        values.max() * 1.25,
-    )
-
-    ax.grid(axis="y", alpha=0.2)
-    ax.set_axisbelow(True)
-
-    save_figure(fig, "timing_closure_8x8")
+def plot_extra(util, summary):
+    wide=util.pivot(index="resource",columns="architecture",values="used")
+    overhead=pd.DataFrame({"P_used":wide.P,"H_used":wide.H})
+    overhead["absolute_change"]=wide.H-wide.P
+    overhead["relative_change_pct"]=100*(wide.H/wide.P-1)
+    overhead.to_csv(OUTPUT_DIR/"rtl_resource_overhead.csv")
+    d=overhead.loc[["LUT","FF","BRAM","DSP","Slice","IOB"]]
+    fig,ax=chart("RTL Resource Overhead (P → H)", "Relative change in whole-design resource counts | Same array size and clock")
+    bars=ax.bar(d.index,d.relative_change_pct,color=COLORS["H"],width=.55)
+    ax.bar_label(bars,labels=[f"{v:+.2f}%" if v else "0.00%" for v in d.relative_change_pct],padding=5,fontweight="bold")
+    ax.axhline(0,color=INK,linewidth=.8); ax.set_ylim(-2,1); ax.set_ylabel("Change in resource count (%)")
+    save_figure(fig,"rtl_resource_overhead")
+    fig,ax=chart("Performance–Resource Trade-off", "Physical benchmark: 10 runs per configuration | 275 images per run", (8,5.5), "both")
+    for r in summary.itertuples():
+        ax.scatter(r.lut_used,r.throughput_from_mean_wall,color=COLORS[r.architecture],s=115,zorder=3)
+        ax.annotate(f"{r.architecture}: {r.throughput_from_mean_wall:.2f} images/s\n{r.lut_used:,.0f} LUTs",(r.lut_used,r.throughput_from_mean_wall),xytext=((-12,10) if r.architecture=="B" else (12,7)),textcoords="offset points",ha="right" if r.architecture=="B" else "left",fontsize=10,fontweight="bold")
+    ax.set_xlabel("Whole-design LUT count"); ax.set_ylabel("Aggregate throughput (images/s)"); ax.margins(.22)
+    save_figure(fig,"performance_resource_tradeoff")
+    d=ordered(summary); fig,ax=chart("CDC Endpoint Classifications", f"Non-waived unsafe: {d.unsafe_endpoints.sum()} | Unknown: {d.unknown_endpoints.sum()} | Waivers not independently validated", (9,5.5))
+    x=np.arange(3)
+    for i,(col,label,color) in enumerate([("safe_endpoints","Safe non-waived","#64748b"),("total_waived_endpoints","Waived","#94a3b8")]):
+        bars=ax.bar(x+(i-.5)*.3,d[col],.28,label=label,color=color); ax.bar_label(bars,padding=5,fontweight="bold")
+    labels(ax); ax.set_ylim(0,max(d.safe_endpoints.max(),d.total_waived_endpoints.max())*1.22); ax.set_ylabel("Reported endpoints"); legend(ax)
+    save_figure(fig,"cdc_comparison")
 
 
 # Main analysis pipeline
@@ -1108,7 +769,15 @@ def main():
     # Explicitly distinguish implementation results
     # from physical FPGA validation.
 
-    summary_df["physical_fpga_verified"] = False
+    # Join validated physical benchmark summary, without inferring correctness from timing.
+    benchmark = pd.read_csv(ROOT / "results/bph_analysis/summary.csv").rename(columns={"version":"architecture"})
+    raw = pd.read_csv(ROOT / "results/bph_analysis/raw_runs.csv")
+    for v in CONFIGS:
+        runs = raw.loc[raw.version == v]
+        assert len(runs) == 10 and runs.bit_exact.astype(str).str.lower().eq("true").all()
+    summary_df = summary_df.merge(benchmark[["architecture", "wall_s_mean", "wall_s_std", "busy_ms_per_image_mean", "mac_utilization_pct_mean", "throughput_from_mean_wall"]], on="architecture", validate="one_to_one")
+    summary_df["physical_fpga_verified"] = True
+    plot_extra(utilization_df, summary_df)
 
     save_table(
         summary_df,
@@ -1138,7 +807,7 @@ def main():
         )
 
         final_timing = timing_df.loc[
-            timing_df["architecture"] == "8x8"
+            timing_df["architecture"] == "B"
         ].iloc[0].to_dict()
 
         final_timing["architecture"] = "8x8_final"
@@ -1194,7 +863,7 @@ def main():
 
     print(
         "\nNOTE: These results describe post-route "
-        "implementation, not physical FPGA performance."
+        "implementation; physical benchmark metrics are joined separately."
     )
 
 

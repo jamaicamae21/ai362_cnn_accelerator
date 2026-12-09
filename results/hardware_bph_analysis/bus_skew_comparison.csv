@@ -1,0 +1,4 @@
+architecture,constraints,minimum_requirement_ns,maximum_actual_skew_ns,worst_bus_skew_slack_ns,violated_constraints,bus_skew_status
+B,6,9.92,1.465,8.455,0,PASS
+P,6,9.92,1.392,8.528,0,PASS
+H,6,9.92,1.277,8.643,0,PASS

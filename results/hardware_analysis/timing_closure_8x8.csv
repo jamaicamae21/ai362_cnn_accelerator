@@ -1,0 +1,3 @@
+architecture,clock_divider,clock_period_ns,clock_frequency_mhz,wns_ns,tns_ns,whs_ns,ths_ns,wpws_ns,tpws_ns,setup_failing_endpoints,setup_total_endpoints,hold_failing_endpoints,hold_total_endpoints,pulse_width_failing_endpoints,pulse_width_total_endpoints,accelerator_wns_ns,accelerator_whs_ns,timing_status
+8x8_initial,36,36.0,27.778,-0.009,-0.018,0.051,0.0,0.0,0.0,2,52306,0,52283,0,17581,-0.009,0.051,FAIL
+8x8_final,40,40.0,25.0,0.208,0.0,0.051,0.0,0.0,0.0,0,52310,0,52287,0,17587,1.128,0.051,PASS

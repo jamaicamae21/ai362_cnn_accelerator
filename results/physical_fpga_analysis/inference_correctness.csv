@@ -1,0 +1,9 @@
+architecture,workload,images,accuracy_pct,bit_exact,exit_code
+4x4,single,1,0.0,True,0
+4x4,5images,5,80.0,True,0
+4x4,validation,275,93.45454545454545,True,0
+4x4,test,263,88.212927756654,True,0
+8x8,single,1,0.0,True,0
+8x8,5images,5,80.0,True,0
+8x8,validation,275,93.45454545454545,True,0
+8x8,test,263,88.212927756654,True,0

@@ -1,0 +1,3 @@
+architecture,waived_cdc1_endpoints,waived_cdc13_endpoints,total_waived_endpoints,non_waived_endpoints,safe_endpoints,unsafe_endpoints,unknown_endpoints,no_async_reg_endpoints,critical_crossing_rows,warning_crossing_rows,info_crossing_rows,cdc_status,extraction_status
+4x4,43,435,478,619,619,0,0,0,0,4,19,PASS_NON_WAIVED,EXTRACTED
+8x8,43,499,542,619,619,0,0,0,0,4,19,PASS_NON_WAIVED,EXTRACTED

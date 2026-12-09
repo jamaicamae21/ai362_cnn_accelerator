@@ -1,0 +1,281 @@
+{
+  "exit_code": 0,
+  "bit_exact": true,
+  "first_mismatch": null,
+  "starts": [
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 56323,
+      "active_cycles": 117945,
+      "busy_ms": 2.25292,
+      "active_ms": 4.7178,
+      "utilization": 0.12272073575626298
+    },
+    {
+      "segment": "conv1",
+      "layer": "conv1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "macs": 442368,
+      "busy_cycles": 56323,
+      "active_cycles": 89255,
+      "busy_ms": 2.25292,
+      "active_ms": 3.5702,
+      "utilization": 0.12272073575626298
+    },
+    {
+      "segment": "conv2",
+      "layer": "conv2",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        16
+      ],
+      "macs": 1179648,
+      "busy_cycles": 39683,
+      "active_cycles": 568745,
+      "busy_ms": 1.58732,
+      "active_ms": 22.7498,
+      "utilization": 0.46448101202026054
+    },
+    {
+      "segment": "conv3",
+      "layer": "conv3",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        16
+      ],
+      "macs": 589824,
+      "busy_cycles": 14531,
+      "active_cycles": 631110,
+      "busy_ms": 0.58124,
+      "active_ms": 25.2444,
+      "utilization": 0.6342302663271626
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        16
+      ],
+      "macs": 16384,
+      "busy_cycles": 2217,
+      "active_cycles": 33316,
+      "busy_ms": 0.08868,
+      "active_ms": 1.33264,
+      "utilization": 0.11547135769057285
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc1",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        16,
+        16
+      ],
+      "macs": 16384,
+      "busy_cycles": 2217,
+      "active_cycles": 18889,
+      "busy_ms": 0.08868,
+      "active_ms": 0.75556,
+      "utilization": 0.11547135769057285
+    },
+    {
+      "segment": "fc2",
+      "layer": "fc2",
+      "batch": 0,
+      "split": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "macs": 64,
+      "busy_cycles": 118,
+      "active_cycles": 299,
+      "busy_ms": 0.00472,
+      "active_ms": 0.01196,
+      "utilization": 0.00847457627118644
+    }
+  ],
+  "host_ops_s": 0.0034570909338071942,
+  "link_s": 0.08963203895837069,
+  "wall_s": 0.17530538595747203,
+  "ms_per_image": 175.30538595747203,
+  "accuracy": 0.0,
+  "mode": "chained",
+  "build": {
+    "rows": 8,
+    "cols": 8,
+    "out_ports": 1,
+    "addr_width": 14,
+    "m0_width": 31,
+    "mem_aw": 28,
+    "block_words": 256,
+    "clk_hz": 25000000,
+    "version": 65537,
+    "wireouts": true
+  },
+  "findings": [
+    "WARNING BUILD [build]: 4x4 meets timing at CLK_ACC_DIVIDE 21; 8x8 needed 36 (it failed at 32). Fix: check WNS >= 0 in timing.txt and raise CLK_ACC_DIVIDE if it is negative"
+  ],
+  "images": 1,
+  "plan": {
+    "B": 1,
+    "stamp_words": 14,
+    "layers": {
+      "conv1": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            4,
+            4
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "n_limits": [
+          "remaining images + FEAT"
+        ],
+        "kc_limits": [
+          "OUT"
+        ]
+      },
+      "conv2": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            16
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            16
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "K + OUT"
+        ]
+      },
+      "conv3": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            16
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            16
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "K"
+        ]
+      },
+      "fc1": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            16
+          ],
+          [
+            0,
+            1,
+            16,
+            16
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            16
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "FILT"
+        ]
+      },
+      "fc2": {
+        "starts": [
+          [
+            0,
+            1,
+            0,
+            2
+          ]
+        ],
+        "chunks": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "n_limits": [
+          "remaining images"
+        ],
+        "kc_limits": [
+          "K"
+        ]
+      }
+    }
+  }
+}

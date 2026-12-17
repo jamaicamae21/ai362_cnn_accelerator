@@ -441,21 +441,7 @@ The demonstration uses Version H and three illustrative samples: a correctly cla
 
 The report documents `scripts/demo_single_image.py`, `demo_fpga.sh`, `visualize_fpga.py` and the sample packages under `results/fpga_demo/`. Include these files and their dependencies in the submission if reproducing the interactive demonstration. From the allocated FPGA worker, run `bash demo_fpga.sh` in the deployment directory after transferring the demo files. Verify the programming and smoke-test results before selecting a sample.
 
-## 13. Individual submission and reproducibility checklist
-
-Each team member submits an individual ZIP by December 18, 2026, containing the written report, presentation slides, Vivado project archive(s), replication files and division of labor. Partner evaluation is optional.
-
-- [ ] Final report and presentation slides.
-- [ ] Vivado archives for B, P and H (recommended to reproduce all comparisons). In Vivado select File > Project > Archive and uncheck **Include run results** and **Include local IP cache results**.
-- [ ] Source RTL, constraints, build Tcl scripts, Python scripts, dependencies and benchmark script.
-- [ ] Frozen checkpoint, quantized exports, validation/test inputs, reviewed dataset manifest and dataset access instructions.
-- [ ] Final bitstreams, raw simulation logs, physical benchmark reports, implementation reports and generated analysis figures, stored separately from the Vivado archives.
-- [ ] Individual division of labor; optional partner evaluation.
-- [ ] Record the submitted Git commit and host-tool version; confirm calibration sample selection and exact `wall_s` timing scope.
-
-Check that every referenced path resolves in the submitted package. Include course/vendor files only where redistribution is authorized; otherwise provide acquisition instructions. The checklist records packaging requirements, not a claim that every file has already been included.
-
-## 14. References and acknowledgments
+## 13. References and acknowledgments
 
 1. *Visual Servoing Drone Utilizing Ground Robot Detection Model for UAV-UGV Alignment for Retrieval Operations*, IEEE Access, 2025, doi: 10.1109/ACCESS.2025.3578612. [IEEE Xplore document 11030613](https://ieeexplore.ieee.org/document/11030613).
 2. Aerial Ground Robot Vision (AGRV) dataset, Center for Mechatronics and Robotics, MSU-IIT, Harvard Dataverse, V1 (2025), [DOI: 10.7910/DVN/4SJUJN](https://doi.org/10.7910/DVN/4SJUJN).

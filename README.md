@@ -39,12 +39,11 @@ The aerial UGV dataset originates from the study *Visual Servoing Drone Utilizin
 
 The final split is defined by `results/dataset_analysis/ugv_grouped_split_manifest.csv`, not by the original dataset's train/validation/test folders. Preserve the manifest and reviewed labels when reproducing the experiments.
 
-To obtain the dataset, download the files from the linked Hugging Face repository (or clone it using Git LFS):
+### Dataset access
 
-```bash
-git lfs install
-git clone https://huggingface.co/datasets/itsjamaeppto/ugv-dataset ugv-dataset
-```
+1. Open the [Aerial Ground Robot Vision (AGRV) Dataset on Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/4SJUJN).
+2. Download the required dataset files from the V1 (2025) release, following the repository's access and licensing terms.
+3. Extract the downloaded files locally and organize the images according to the project manifest.
 
 Place the images in the locations expected by the manifest and `src/data/ugv_dataset.py`. If paths are machine-specific, update the path roots without changing the split membership or labels. Verify that all 2,322 manifest entries resolve to the intended images before training or exporting inputs.
 
@@ -459,7 +458,7 @@ Check that every referenced path resolves in the submitted package. Include cour
 ## 14. References and acknowledgments
 
 1. *Visual Servoing Drone Utilizing Ground Robot Detection Model for UAV-UGV Alignment for Retrieval Operations*, IEEE Access, 2025, doi: 10.1109/ACCESS.2025.3578612. [IEEE Xplore document 11030613](https://ieeexplore.ieee.org/document/11030613).
-2. Aerial Ground Robot Vision (AGRV) dataset, Center for Mechatronics and Robotics, MSU-IIT, Harvard Dataverse, V1 (2025), [DOI: 10.7910/DVN/4SJUJN](https://doi.org/10.7910/DVN/4SJUJN). Project mirror: [UGV dataset — Hugging Face](https://huggingface.co/datasets/itsjamaeppto/ugv-dataset).
+2. Aerial Ground Robot Vision (AGRV) dataset, Center for Mechatronics and Robotics, MSU-IIT, Harvard Dataverse, V1 (2025), [DOI: 10.7910/DVN/4SJUJN](https://doi.org/10.7910/DVN/4SJUJN).
 3. AI 362 / EE 298ZD / CoE 197ZD, *Final Project: Accelerating CNN models on the FPGA — Project specifications*, 2026.
 
 This project builds upon the course-provided accelerator and board infrastructure. The project-specific contributions are the UGV classification model and export workflow, hardware parameter comparison, pipelined RTL controller, and controlled physical evaluation. Third-party datasets, course code and vendor IP remain subject to their respective terms; no blanket redistribution license is asserted.

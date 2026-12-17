@@ -1,0 +1,7 @@
+index,split,image_path,ground_truth,prediction,correct,confidence,p_absent,p_present,category
+167,test,data/train/images/sand4_mov-7_jpg.rf.8a64c89c51c41652f90fb362c06deabe.jpg,0,1,False,0.9849853515625,0.015014692209661007,0.9849853515625,misclassified_absent
+17,test,data/train/images/sand4_mov-11_jpg.rf.565f1748e3b936bd6617b1a10cfef967.jpg,0,1,False,0.9790199398994446,0.02098006196320057,0.9790199398994446,misclassified_absent
+194,test,data/valid/images/sand4_mov-14_jpg.rf.9cd5b8a67bfdc5f8d47f7ece3b657786.jpg,0,1,False,0.9735884070396423,0.026411566883325577,0.9735884070396423,misclassified_absent
+22,test,data/train/images/sand4_mov-128_jpg.rf.1221f730f65eeb8a37dbc9a61be9eba4.jpg,1,1,True,0.9978411197662354,0.0021588450763374567,0.9978411197662354,correct_present
+184,test,data/valid/images/sand4_mov-108_jpg.rf.d79916cb21a54fb33ecba6653fa0c5a9.jpg,1,1,True,0.9995711445808411,0.00042885224684141576,0.9995711445808411,correct_present
+226,test,data/valid/images/sand4_mov-54_jpg.rf.511e55f4ac01f8b647625cbb11c10a5d.jpg,1,1,True,0.9993991851806641,0.0006007636548019946,0.9993991851806641,correct_present

@@ -3,7 +3,7 @@
 **AI 362 — Hardware for Artificial Intelligence | Final Project**  
 University of the Philippines Diliman
 
-**Authors:** Jamaica Mae L. Pepito and Rochelle Madulara
+**Authors:** Jamaica Mae L. Pepito and Rochelle F. Madulara
 
 ## 1. Overview
 
@@ -24,7 +24,7 @@ The task is image-level classification (UGV present or absent), not object local
 
 The aerial UGV dataset originates from the study *Visual Servoing Drone Utilizing Ground Robot Detection Model for UAV-UGV Alignment for Retrieval Operations*. The project uses image-level binary labels derived from the dataset annotations and label review.
 
-- Dataset: [UGV dataset on Hugging Face](https://huggingface.co/datasets/itsjamaeppto/ugv-dataset)
+- Dataset: [Aerial Ground Robot Vision (AGRV) Dataset](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/4SJUJN)
 - Class 0: UGV absent
 - Class 1: UGV present
 - Input: RGB images resized to 64 × 64 pixels
@@ -73,9 +73,24 @@ LeNet-5: Conv → Pool → Conv → Pool → FC → FC → FC
 UGV CNN: Conv → Pool → Conv → Pool → Conv → Pool → FC → FC
 ```
 
-The additional convolution/pooling block and reduced fully connected depth constitute a changed layer sequence, rather than only changed channel counts or weights. The exact supplied LeNet configuration should be consulted for a layer-by-layer comparison.
+The additional convolution/pooling block and reduced fully connected depth constitute a changed layer sequence, rather than only changed channel counts or weights. The course reference uses a 1 × 28 × 28 input and a 120 → 84 → 10 fully connected head; the proposed model uses RGB inputs and a 32 → 2 head.
 
 The model requires 2,687,040 convolution and fully connected MACs per image, excluding pooling and other host operations.
+
+### Training configuration
+
+| Setting | Value |
+|---|---|
+| Framework / device | PyTorch / CPU (4 threads) |
+| Optimizer / learning rate | Adam / 0.001 |
+| Batch size | 32 |
+| Epochs configured / completed | 20 / 20 |
+| Early-stopping patience | 5 |
+| Seed | 42 |
+| Loss | Weighted cross-entropy |
+| Selected checkpoint | Epoch 15, validation balanced accuracy 94.98% |
+
+Images are converted to RGB, resized with bilinear interpolation, divided by 255, and converted to CHW FP32 tensors. Class weights are computed from the training split using N/(2Nc), approximately 4.268 for Absent and 0.566 for Present. The selected checkpoint is based on validation balanced accuracy, not final-epoch accuracy.
 
 ## 4. Numeric representation and execution flow
 
@@ -88,7 +103,22 @@ The trained FP32 checkpoint is `models/ugv_cnn_fp32.pth`. The FPGA executes the 
 | Validation inputs | `results/fpga_export/ugv_cnn/inputs.npz` |
 | Test inputs | `results/fpga_export/ugv_cnn_test/inputs.npz` |
 
-The export and planner use `M0_WIDTH=31`. An address width of 14 provides 16,384 addressable locations, accommodating the 12,288-element Conv1 input and 8,192-element Conv2 input; the host planner additionally checks supported operations, tiling and memory requirements.
+### Post-training quantization
+
+Symmetric post-training quantization (PTQ) preserves the network topology without retraining. Conv1–Conv3 and FC1 use per-output-channel weight scales; FC2 uses a shared weight scale. Weight quantization uses `scale = max(abs(W))/127` and `clip(rint(W/scale), -127, 127)`, with ties-to-even rounding. Biases are INT32, scaled by the product of input and weight scales. The real requantization multiplier is `input_scale * weight_scale / output_scale`, represented by fixed-point multiplier `m0` and shift `sh`.
+
+| Tensor | Recorded maximum | Output scale |
+|---|---:|---:|
+| Input | 1 | 0.007874016 |
+| Pool1 | 1.019967 | 0.008031239 |
+| Pool2 | 1.256768 | 0.009895810 |
+| Pool3 | 6.353151 | 0.050024810 |
+| FC1 ReLU | 13.685506 | 0.107759889 |
+| FC2 RAW32 logits | 15.593032 | 0.0002519164 |
+
+The PE multiplies signed INT8 operands and accumulates in signed INT32. The output stage adds bias, applies fixed-point multiplication and arithmetic shifting with round-half-up behavior, and saturates to [-128, 127] (or [0, 127] with ReLU). FC2 uses RAW32 with a shared positive logit scale, allowing direct integer argmax. The calibration sample count and selection procedure are not established by the frozen export alone; retain the calibration-generation script and `post_activation_ranges.json`.
+
+The export and planner use `M0_WIDTH=31` (multiplier width, not accumulator width). An address width of 14 provides 16,384 addressable locations, accommodating the 12,288-element Conv1 input and 8,192-element Conv2 input; the host planner additionally checks supported operations, tiling and memory requirements.
 
 ```text
 Aerial image → host preprocessing / INT8 input
@@ -102,10 +132,21 @@ The host tool orchestrates the layer sequence in chained mode, including memory 
 
 ### Model quality
 
-| Evaluation | FP32 accuracy | INT8 accuracy | INT8 balanced accuracy |
-|---|---:|---:|---:|
-| Validation (275) | 93.82% | 93.45% | 94.77% |
-| Test (263) | 88.21% | 88.21% | 50.00% |
+| Metric | FP32 | INT8 |
+|---|---:|---:|
+| Validation accuracy | 93.82% | 93.45% |
+| Validation balanced accuracy | 94.98% | 94.77% |
+| Validation macro F1 | 86.25% | 85.62% |
+| Test accuracy | 88.21% | 88.21% |
+| Test balanced accuracy | 50.00% | 50.00% |
+
+Validation confusion matrices (rows actual, columns predicted; class order Absent, Present):
+
+| Model | TN | FP | FN | TP |
+|---|---:|---:|---:|---:|
+| FP32 | 27 | 1 | 16 | 231 |
+| INT8 | 27 | 1 | 17 | 230 |
+| Both, held-out test | 0 | 31 | 0 | 232 |
 
 FP32 and INT8 predictions agree on 274/275 validation images and all 263 test images. Quantization is therefore not the explanation for the observed test-set minority-class failure.
 
@@ -142,7 +183,7 @@ H: Compute tile 1 → Compute tile 2 → ...
                     Drain tile 1   → Drain tile 2 → ...
 ```
 
-The diagram is conceptual, not a cycle-accurate waveform. The implementation retains synchronization at tile boundaries and waits for outstanding draining before loading new results or completing execution.
+The diagram is conceptual, not a cycle-accurate waveform. The PE datapath and its existing `reg_accu` and `reg_shift` registers are unchanged. The controller tracks `drain_active`, `drain_k0`, `pending_router` and `pending_new_ch`; `S_WAIT` prevents overwriting a draining tile and `S_FINISH` waits for the final drain before completion. The implementation retains synchronization at tile boundaries and waits for outstanding draining before loading new results or completing execution.
 
 Modified files in `hardware/build_4x4_optimized/src/`:
 
@@ -165,7 +206,7 @@ H reduces simulated total cycles by 7.46% relative to P (1.081× cycle-count spe
 
 ## 7. Physical FPGA evaluation
 
-The benchmark uses 275 validation images, batch setting 275, chained execution, one warm-up and ten measured runs per version. Each version executes 931 accelerator START operations per measured run. All 30 measured runs passed bit-exact verification with 257/275 correct predictions.
+The benchmark uses 275 validation images, batch setting 275, chained execution, one warm-up and ten measured runs per version. Each version executes 931 accelerator START operations per measured run. All 30 measured runs passed bit-exact verification with 257/275 correct predictions per run. The 263-image test accuracy below comes from separate physical evaluations, not the repeated validation benchmark.
 
 | Metric | B | P | H |
 |---|---:|---:|---:|
@@ -282,11 +323,28 @@ The project used Python 3.11.18 and a CPU PyTorch environment for software exper
 
 ### 10.2 Prepare the model
 
-For reproducing the hardware comparison, use the frozen `net.json`, `weights.npz` and validation/test `inputs.npz` files listed in Section 4. Do not retrain or requantize between B/P/H runs. If reproducing training from scratch, use the repository's training, preprocessing and export scripts with the reviewed grouped-split manifest. Exact training/export entry-point names, hyperparameters and seeds must be confirmed against the submitted source files; this README does not invent them.
+For reproducing the hardware comparison, use the frozen `net.json`, `weights.npz` and validation/test `inputs.npz` files listed in Section 4. Do not retrain or requantize between B/P/H runs. If reproducing training from scratch, use the repository's training, preprocessing and export scripts with the reviewed grouped-split manifest. The training settings are listed in Section 3. Relevant source entry points are `scripts/train_ugv_fp32.py`, `scripts/evaluate_ugv_fp32.py`, `scripts/calibrate_ugv_int8.py`, `scripts/export_ugv_int8.py`, and `scripts/evaluate_ugv_int8.py`. Confirm their arguments and output paths against the submitted scripts before regenerating the frozen artifacts.
 
 Check the exported model with the course host tool (`check --help` and `plan --help` describe the installed CLI). Confirm compatibility with the parameters in Section 5 before building.
 
-### 10.3 Generate the FPGA bitstreams
+### 10.3 RTL verification
+
+The archived H RTL can be tested using the course host tool from the project root (Windows CMD):
+
+```cmd
+python tools\ai362host.pyz sim results\fpga_export\ugv_cnn\net.json --weights results\fpga_export\ugv_cnn\weights.npz --inputs results\fpga_export\ugv_cnn\inputs.npz --project hardware\build_4x4_optimized --params ROWS=4,COLS=4,ADDR_WIDTH=14,CLK_ACC_DIVIDE=21 --images 5 --out results\rtl_simulation\ugv_cnn_4x4_optimized_5images
+```
+
+Use Icarus Verilog 13 and the generated testbench, source list and memory vectors. From the generated simulation directory, the recorded H compilation and execution commands were:
+
+```cmd
+iverilog -g2012 -s tb_host_if -P tb_host_if.ROWS=4 -P tb_host_if.COLS=4 -P tb_host_if.ADDR_WIDTH=14 -P tb_host_if.M0_WIDTH=31 -P tb_host_if.OUT_PORTS=1 -P tb_host_if.MEM_AW=20 -P tb_host_if.MEM_INFLIGHT=4 -P tb_host_if.STAMP_ADDR=364402 -o tb_host_if_sim.vvp -f rtl_sources.txt
+vvp -n tb_host_if_sim.vvp +tag=sim +seed=1
+```
+
+Retain the original `rtl_sources.txt` or reconstruct it from the corresponding build RTL and generated testbench. Repeat for P with its original RTL and for the historical B simulation with 8 × 8 and divider 36. The simulation memory address width is distinct from the board setting. The H reference result is PASS, 166,144 input words, 266,752 output words and 3,103,323 testbench cycles.
+
+### 10.4 Generate the FPGA bitstreams
 
 From the project root in Windows CMD, run the following for B, then repeat with `build_4x4` and `build_4x4_optimized` for P and H respectively:
 
@@ -303,7 +361,7 @@ source build_project.tcl
 
 Confirm bitstream generation, nonnegative WNS, zero failing timing endpoints and zero routing errors. Open the implemented design and generate `report_bus_skew -file build/bus_skew.rpt` if not already generated. Preserve the reports and bitstream in `build/`. Adjust the Vivado installation path for your machine.
 
-### 10.4 Prepare physical board deployment
+### 10.5 Prepare physical board deployment
 
 On the course Linux environment, create the deployment layout:
 
@@ -327,7 +385,7 @@ Transfer the following project artifacts to the deployment directory:
 
 Request an FPGA worker allocation using `sfpga` in the course environment. Execute board commands on the allocated worker, not the login node.
 
-### 10.5 Run physical inference
+### 10.6 Run physical inference
 
 Example for H (substitute the appropriate bitstream and output names for B or P):
 
@@ -347,7 +405,7 @@ $PY "$HOST" run --net model/net.json --weights model/weights.npz \
 
 Check DDR calibration, smoke PASS, `Bit-exact: PASS`, and the task metric in each generated `report.md` and `report.json`. Do not use `--fake` for physical performance measurements.
 
-### 10.6 Repeat the controlled benchmark
+### 10.7 Repeat the controlled benchmark
 
 ```bash
 cd ~/ugv_fpga_deployment
@@ -356,7 +414,7 @@ bash benchmark_bph.sh
 
 The script programs each version, performs a smoke test and one warm-up, and records ten measured runs using identical validation inputs and batch settings. Copy the timestamped result folder back into the project's `results/` directory.
 
-### 10.7 Regenerate analysis
+### 10.8 Regenerate analysis
 
 From the local repository root:
 
@@ -378,15 +436,30 @@ Use the final consolidated B/P/H revision of the implementation analysis script 
 
 Future work includes collecting more sandy negative examples, environment-balanced evaluation, improving data reuse and transfer efficiency, and investigating FPGA-side pooling.
 
-## 12. Submission and reproducibility checklist
+## 12. Single-image demonstration
 
-Before submission, verify that the final package includes the exact training/export commands and settings, reviewed dataset manifest, frozen model artifacts, B/P/H sources and bitstreams, raw correctness and timing reports, analysis scripts, representative predictions, final report PDF and presentation PDF. Record the submitted Git commit and course host-tool version. Confirm the exact `wall_s` timing scope and verify the baseline implementation history against the project log. Include course/vendor files only where redistribution is authorized; otherwise provide acquisition instructions.
+The demonstration uses Version H and three illustrative samples: a correctly classified positive, a correctly classified negative, and a false positive. All three previously measured FPGA samples passed bit-exact verification. These are examples, not an accuracy benchmark.
 
-## 13. References and acknowledgments
+The report documents `scripts/demo_single_image.py`, `demo_fpga.sh`, `visualize_fpga.py` and the sample packages under `results/fpga_demo/`. Include these files and their dependencies in the submission if reproducing the interactive demonstration. From the allocated FPGA worker, run `bash demo_fpga.sh` in the deployment directory after transferring the demo files. Verify the programming and smoke-test results before selecting a sample.
 
-1. *Visual Servoing Drone Utilizing Ground Robot Detection Model for UAV-UGV Alignment for Retrieval Operations*, IEEE Access, 2025. [IEEE Xplore document 11030613](https://ieeexplore.ieee.org/document/11030613).
-2. [UGV dataset — Hugging Face](https://huggingface.co/datasets/itsjamaeppto/ugv-dataset).
+## 13. Individual submission and reproducibility checklist
+
+Each team member submits an individual ZIP by December 18, 2026, containing the written report, presentation slides, Vivado project archive(s), replication files and division of labor. Partner evaluation is optional.
+
+- [ ] Final report and presentation slides.
+- [ ] Vivado archives for B, P and H (recommended to reproduce all comparisons). In Vivado select File > Project > Archive and uncheck **Include run results** and **Include local IP cache results**.
+- [ ] Source RTL, constraints, build Tcl scripts, Python scripts, dependencies and benchmark script.
+- [ ] Frozen checkpoint, quantized exports, validation/test inputs, reviewed dataset manifest and dataset access instructions.
+- [ ] Final bitstreams, raw simulation logs, physical benchmark reports, implementation reports and generated analysis figures, stored separately from the Vivado archives.
+- [ ] Individual division of labor; optional partner evaluation.
+- [ ] Record the submitted Git commit and host-tool version; confirm calibration sample selection and exact `wall_s` timing scope.
+
+Check that every referenced path resolves in the submitted package. Include course/vendor files only where redistribution is authorized; otherwise provide acquisition instructions. The checklist records packaging requirements, not a claim that every file has already been included.
+
+## 14. References and acknowledgments
+
+1. *Visual Servoing Drone Utilizing Ground Robot Detection Model for UAV-UGV Alignment for Retrieval Operations*, IEEE Access, 2025, doi: 10.1109/ACCESS.2025.3578612. [IEEE Xplore document 11030613](https://ieeexplore.ieee.org/document/11030613).
+2. Aerial Ground Robot Vision (AGRV) dataset, Center for Mechatronics and Robotics, MSU-IIT, Harvard Dataverse, V1 (2025), [DOI: 10.7910/DVN/4SJUJN](https://doi.org/10.7910/DVN/4SJUJN). Project mirror: [UGV dataset — Hugging Face](https://huggingface.co/datasets/itsjamaeppto/ugv-dataset).
 3. AI 362 / EE 298ZD / CoE 197ZD, *Final Project: Accelerating CNN models on the FPGA — Project specifications*, 2026.
-4. AI362 course laboratory exercises, accelerator RTL, board integration and host-tool documentation.
 
 This project builds upon the course-provided accelerator and board infrastructure. The project-specific contributions are the UGV classification model and export workflow, hardware parameter comparison, pipelined RTL controller, and controlled physical evaluation. Third-party datasets, course code and vendor IP remain subject to their respective terms; no blanket redistribution license is asserted.

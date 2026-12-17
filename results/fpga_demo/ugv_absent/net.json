@@ -1,0 +1,71 @@
+
+{
+  "name": "ugv_cnn_64x64",
+  "input": {
+    "c": 3,
+    "h": 64,
+    "w": 64
+  },
+  "layers": [
+    {
+      "name": "conv1",
+      "type": "conv",
+      "k": 8,
+      "r": 3,
+      "s": 3,
+      "stride": 1,
+      "pad": 1,
+      "out_mode": "requant_relu"
+    },
+    {
+      "type": "maxpool",
+      "size": 2
+    },
+    {
+      "name": "conv2",
+      "type": "conv",
+      "k": 16,
+      "r": 3,
+      "s": 3,
+      "stride": 1,
+      "pad": 1,
+      "out_mode": "requant_relu"
+    },
+    {
+      "type": "maxpool",
+      "size": 2
+    },
+    {
+      "name": "conv3",
+      "type": "conv",
+      "k": 16,
+      "r": 3,
+      "s": 3,
+      "stride": 1,
+      "pad": 1,
+      "out_mode": "requant_relu"
+    },
+    {
+      "type": "maxpool",
+      "size": 2
+    },
+    {
+      "type": "flatten"
+    },
+    {
+      "name": "fc1",
+      "type": "fc",
+      "k": 32,
+      "out_mode": "requant_relu"
+    },
+    {
+      "name": "fc2",
+      "type": "fc",
+      "k": 2,
+      "out_mode": "raw32"
+    },
+    {
+      "type": "argmax"
+    }
+  ]
+}

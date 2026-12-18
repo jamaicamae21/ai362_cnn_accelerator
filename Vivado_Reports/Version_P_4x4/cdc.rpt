@@ -1,0 +1,45 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Dec  7 11:56:29 2026
+| Host         : LAPTOP-G4IC9KSG running 64-bit major release  (build 9200)
+| Command      : report_cdc -file D:/ai362/ai362_project/ai362_cnn_accelerator/hardware/build_4x4/build/cdc.rpt
+| Design       : xem7320_top
+| Device       : 7a75t-fgg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Physopt postRoute
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Waived Endpoints  
+------  ----------------  
+CDC-1                 43  
+CDC-13               435  
+
+Severity  Source Clock   Destination Clock                                                                                                                                          CDC Type                 Exceptions               Endpoints  Safe  Unsafe  Unknown  No ASYNC_REG  
+--------  -------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------  -----------------------  -----------------------  ---------  ----  ------  -------  ------------  
+Warning   clk_pll_i      clk_acc_unbuf                                                                                                                                              Safely Timed             Max Delay Datapath Only         41    41       0        0             0  
+Warning   clk_acc_unbuf  clk_pll_i                                                                                                                                                  Safely Timed             Max Delay Datapath Only        324   324       0        0             0  
+Warning   clk_acc_unbuf  mmcm0_clk0                                                                                                                                                 No Common Primary Clock  Asynch Clock Groups              5     5       0        0             0  
+Warning   clk_pll_i      mmcm0_clk0                                                                                                                                                 No Common Primary Clock  Asynch Clock Groups              2     2       0        0             0  
+Info      mmcm0_clk0     clk_acc_unbuf                                                                                                                                              No Common Primary Clock  Asynch Clock Groups              3     3       0        0             0  
+Info      mem_refclk     clk_pll_i                                                                                                                                                  User Ignored             False Path                       4     4       0        0             0  
+Info      mmcm0_clk0     clk_pll_i                                                                                                                                                  No Common Primary Clock  Asynch Clock Groups              1     1       0        0             0  
+Info      sys_clk        clk_pll_i                                                                                                                                                  Safely Timed             None                            12    12       0        0             0  
+Info      sync_pulse     mem_refclk                                                                                                                                                 Safely Timed             None                             2     2       0        0             0  
+Info      okDnaClk       mmcm0_clk0                                                                                                                                                 Safely Timed             None                            68    68       0        0             0  
+Info      okUH0          mmcm0_clk0                                                                                                                                                 Safely Timed             None                            37    37       0        0             0  
+Info      mmcm0_clk0     okDnaClk                                                                                                                                                   Safely Timed             None                             2     2       0        0             0  
+Info      oserdes_clk    oserdes_clkdiv                                                                                                                                             Safely Timed             None                            15    15       0        0             0  
+Info      oserdes_clk_1  oserdes_clkdiv_1                                                                                                                                           Safely Timed             None                            15    15       0        0             0  
+Info      oserdes_clk_2  oserdes_clkdiv_2                                                                                                                                           Safely Timed             None                            15    15       0        0             0  
+Info      oserdes_clk_3  oserdes_clkdiv_3                                                                                                                                           Safely Timed             None                            15    15       0        0             0  
+Info      oserdes_clk_4  oserdes_clkdiv_4                                                                                                                                           Safely Timed             None                            13    13       0        0             0  
+Info      oserdes_clk_5  oserdes_clkdiv_5                                                                                                                                           Safely Timed             None                            12    12       0        0             0  
+Info      clk_pll_i      sys_clk                                                                                                                                                    Safely Timed             Max Delay Datapath Only          1     1       0        0             0  
+Info      clk_pll_i      u_memc_ui_top_std/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/iserdes_clk  Safely Timed             None                             8     8       0        0             0  
+Info      clk_pll_i      u_memc_ui_top_std/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/iserdes_clk  Safely Timed             None                             8     8       0        0             0  
+Info      clk_pll_i      u_memc_ui_top_std/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/iserdes_clk  Safely Timed             None                             8     8       0        0             0  
+Info      clk_pll_i      u_memc_ui_top_std/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/iserdes_clk  Safely Timed             None                             8     8       0        0             0  
+

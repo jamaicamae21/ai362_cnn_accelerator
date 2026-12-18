@@ -13,8 +13,8 @@ The task is image-level classification (UGV present or absent), not object local
 
 ### Key results
 
-- **1.369×** overall complete-inference speedup (B → H).
-- **26.94%** reduction in mean complete-inference execution time.
+- **1.369×** overall complete-run speedup (B → H).
+- **26.94%** reduction in mean complete-run execution time.
 - **80.75%** accelerator MAC utilization in the optimized design.
 - **38.65%** fewer whole-design LUTs than the baseline.
 - **30/30** measured physical benchmark runs passed bit-exact verification.
@@ -115,7 +115,7 @@ Symmetric post-training quantization (PTQ) preserves the network topology withou
 | FC1 ReLU | 13.685506 | 0.107759889 |
 | FC2 RAW32 logits | 15.593032 | 0.0002519164 |
 
-The PE multiplies signed INT8 operands and accumulates in signed INT32. The output stage adds bias, applies fixed-point multiplication and arithmetic shifting with round-half-up behavior, and saturates to [-128, 127] (or [0, 127] with ReLU). FC2 uses RAW32 with a shared positive logit scale, allowing direct integer argmax. The calibration sample count and selection procedure are not established by the frozen export alone; retain the calibration-generation script and `post_activation_ranges.json`.
+The PE multiplies signed INT8 operands and accumulates in signed INT32. The output stage adds bias, applies fixed-point multiplication and arithmetic shifting with round-half-up behavior, and saturates to [-128, 127] (or [0, 127] with ReLU). FC2 uses RAW32 with a shared positive logit scale, allowing direct integer argmax. The calibration script `scripts/calibrate_ugv_int8.py` processes the entire training split (1,784 images, 56 batches of 32), without shuffling or subsampling, on CPU in evaluation mode with gradients disabled. Forward hooks collect global minima and maxima after Pool1–Pool3, FC1 ReLU and FC2 logits. The ranges are saved to `results/fpga_export/ugv_cnn/post_activation_ranges.json`. Validation and test images are excluded by the script. The historical calibration execution log was not independently verified.
 
 The export and planner use `M0_WIDTH=31` (multiplier width, not accumulator width). An address width of 14 provides 16,384 addressable locations, accommodating the 12,288-element Conv1 input and 8,192-element Conv2 input; the host planner additionally checks supported operations, tiling and memory requirements.
 
@@ -284,7 +284,10 @@ ai362_cnn_accelerator/
 ├── models/ugv_cnn_fp32.pth
 ├── src/data/ugv_dataset.py
 ├── scripts/
-├── tools/ai362host.pyz
+├── tools/ai362host.pyz            # course dependency; not tracked
+├── Vivado_Archives/              # three archived projects
+├── bitstreams/                   # three final board bitstreams
+├── Vivado_Reports/               # ten reports per final version
 ├── hardware/
 │   ├── build_8x8/                 # B; final divider 40
 │   ├── build_4x4/                 # P; divider 21
@@ -302,7 +305,15 @@ ai362_cnn_accelerator/
     └── hardware_bph_analysis/
 ```
 
-Each hardware build directory should retain its RTL, constraints, Tcl scripts and build settings, together with `build/xem7320_top.bit` and implementation reports. Preserve the unsuccessful divider-36 reports under `hardware/build_8x8/build_div36/`.
+Each hardware build directory retains the project source and build settings. Final bitstreams and reports are distributed separately:
+
+| Version | Archive in `Vivado_Archives/` | Bitstream in `bitstreams/` | Report directory in `Vivado_Reports/` |
+|---|---|---|---|
+| B | `Version_B_8x8.xpr.zip` | `ugv_8x8_div40.bit` | `Version_B_8x8/` |
+| P | `Version_P_4x4.xpr.zip` | `ugv_4x4_div21.bit` | `Version_P_4x4/` |
+| H | `Version_H_4x4_Optimized.xpr.zip` | `ugv_4x4_optimized_div21.bit` | `Version_H_4x4_Optimized/` |
+
+The archives were created using Vivado Archive Project with Include run results and Include local IP cache results disabled. ZIP integrity and the presence of the `.xpr` files were checked. Each final report directory contains ten reports covering utilization, timing, routing, CDC, clock interaction and bus skew. The historical divider-36 reports are separate from these final reports and may require local access.
 
 ## 10. Reproduction instructions
 
@@ -318,7 +329,7 @@ conda activate ai362_cnn
 python -m pip install -r requirements.txt
 ```
 
-The project used Python 3.11.18 and a CPU PyTorch environment for software experiments. The requirements file specifies dependency ranges rather than an exact environment lock. The board runs use the course-provided `/opt/ai362/venv/bin/python` environment and `ai362host.pyz`; obtain the authorized course tool and board support files if they are not distributed in the repository.
+The project used Python 3.11.18 and a CPU PyTorch environment for software experiments. The requirements file specifies dependency ranges rather than an exact environment lock. The board runs use the course-provided `/opt/ai362/venv/bin/python` environment and `ai362host.pyz`; obtain the authorized course tool and board support files separately. `tools/ai362host.pyz` is not tracked in this repository.
 
 ### 10.2 Prepare the model
 
@@ -344,6 +355,8 @@ vvp -n tb_host_if_sim.vvp +tag=sim +seed=1
 Retain the original `rtl_sources.txt` or reconstruct it from the corresponding build RTL and generated testbench. Repeat for P with its original RTL and for the historical B simulation with 8 × 8 and divider 36. The simulation memory address width is distinct from the board setting. The H reference result is PASS, 166,144 input words, 266,752 output words and 3,103,323 testbench cycles.
 
 ### 10.4 Generate the FPGA bitstreams
+
+The supplied final bitstreams can be used directly for board evaluation; rebuilding is optional. To rebuild, extract the corresponding Vivado archive and open its `.xpr`, or use the source-based workflow below.
 
 From the project root in Windows CMD, run the following for B, then repeat with `build_4x4` and `build_4x4_optimized` for P and H respectively:
 
@@ -377,9 +390,9 @@ Transfer the following project artifacts to the deployment directory:
 | `results/fpga_export/ugv_cnn/weights.npz` | `model/weights.npz` |
 | `results/fpga_export/ugv_cnn/inputs.npz` | `model/inputs.npz` |
 | `results/fpga_export/ugv_cnn_test/inputs.npz` | `model/inputs_test.npz` |
-| `hardware/build_8x8/build/xem7320_top.bit` | `bitstreams/ugv_8x8_div40.bit` |
-| `hardware/build_4x4/build/xem7320_top.bit` | `bitstreams/ugv_4x4_div21.bit` |
-| `hardware/build_4x4_optimized/build/xem7320_top.bit` | `bitstreams/ugv_4x4_optimized_div21.bit` |
+| `bitstreams/ugv_8x8_div40.bit` | `bitstreams/ugv_8x8_div40.bit` |
+| `bitstreams/ugv_4x4_div21.bit` | `bitstreams/ugv_4x4_div21.bit` |
+| `bitstreams/ugv_4x4_optimized_div21.bit` | `bitstreams/ugv_4x4_optimized_div21.bit` |
 | `benchmark_bph.sh` | `benchmark_bph.sh` |
 
 Request an FPGA worker allocation using `sfpga` in the course environment. Execute board commands on the allocated worker, not the login node.
@@ -422,7 +435,7 @@ python scripts/analyze_bph_benchmark.py
 python scripts/analyze_fpga_implementation.py
 ```
 
-Use the final consolidated B/P/H revision of the implementation analysis script (the refined script may have a different filename in your checkout). Update the benchmark input directory in the analysis scripts when analyzing a new timestamped run. The original benchmark analysis uses `results/benchmark_bph_20261210_012032/`. Preserve the raw reports; generated CSV summaries and PNG/PDF figures are derived evidence, not substitutes for raw measurements.
+The local script filename is `scripts/analyze_fpga_implementation.py`. Its expected report paths may point to the original build directories; restore the corresponding reports from `Vivado_Reports/` into those paths or adjust the script before running. Update the benchmark input directory in the analysis scripts when analyzing a new timestamped run. The original benchmark analysis uses `results/benchmark_bph_20261210_012032/`. Preserve the raw reports; generated CSV summaries and PNG/PDF figures are derived evidence, not substitutes for raw measurements.
 
 ## 11. Limitations and unsuccessful trials
 
@@ -439,7 +452,25 @@ Future work includes collecting more sandy negative examples, environment-balanc
 
 The demonstration uses Version H and three illustrative samples: a correctly classified positive, a correctly classified negative, and a false positive. All three previously measured FPGA samples passed bit-exact verification. These are examples, not an accuracy benchmark.
 
-The report documents `scripts/demo_single_image.py`, `demo_fpga.sh`, `visualize_fpga.py` and the sample packages under `results/fpga_demo/`. Include these files and their dependencies in the submission if reproducing the interactive demonstration. From the allocated FPGA worker, run `bash demo_fpga.sh` in the deployment directory after transferring the demo files. Verify the programming and smoke-test results before selecting a sample.
+The tracked sample packages are `results/fpga_demo/ugv_present/`, `results/fpga_demo/ugv_absent/` and `results/fpga_demo/false_positive/`. Each contains `net.json`, `weights.npz`, `inputs.npz` and `original.jpg`. The repository also includes `scripts/prepare_fpga_demo.py` and `scripts/demo_single_image.py`. The original interactive shell and visualization scripts are not distributed in this checkout.
+
+For a direct demonstration, transfer the three sample directories into `~/ugv_fpga_deployment/demo/` on the course environment. On the allocated FPGA worker, use the following adaptation of the physical inference workflow (confirm CLI options with the installed host tool):
+
+```bash
+cd ~/ugv_fpga_deployment
+PY=/opt/ai362/venv/bin/python
+HOST=tools/ai362host.pyz
+$PY "$HOST" program --bit bitstreams/ugv_4x4_optimized_div21.bit
+$PY "$HOST" smoke
+for sample in ugv_present ugv_absent false_positive; do
+  $PY "$HOST" run --net "demo/$sample/net.json" \
+    --weights "demo/$sample/weights.npz" \
+    --inputs "demo/$sample/inputs.npz" --mode chained --images 1 \
+    --out "results/demo_$sample"
+done
+```
+
+Inspect each report for bit-exact verification and classification correctness. The false-positive sample is intentionally misclassified by the model; bit-exact PASS does not imply a correct class prediction. The direct command sequence is a reproduction example, not a newly executed benchmark.
 
 ## 13. References and acknowledgments
 
